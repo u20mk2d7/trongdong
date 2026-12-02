@@ -2,8 +2,8 @@ from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMakeDeps, cmake_layout
 
 
-class dragold(ConanFile):
-    name = "dragold"
+class blustone(ConanFile):
+    name = "blustone"
     version = "0.0.1"
     settings = "os", "compiler", "build_type", "arch"
     description = "Keep Moving Forward"
@@ -69,7 +69,7 @@ class dragold(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
-        tc.variables["dragold_WITH_POSTGRES"] = self.options.with_postgres
-        tc.variables["dragold_WITH_PROFILING"] = self.options.with_profiling
+        tc.variables["BLUSTONE_WITH_POSTGRES"] = self.options.with_postgres
+        tc.variables["BLUSTONE_WITH_PROFILING"] = self.options.with_profiling
         tc.generate()
         CMakeDeps(self).generate()
