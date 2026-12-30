@@ -22,7 +22,7 @@ class antikythera(ConanFile):
         self.requires("simdjson/5.4.1")
         if self.settings.os == "Linux":
             self.requires("jemalloc/5.4.0")
-
+            self.requires("dlib/19.24.2")
         self.requires("openssl/4.1.1")
 
         self.test_requires("gtest/1.18.0")
@@ -32,7 +32,6 @@ class antikythera(ConanFile):
         self.requires("abseil/20260817.0")
 
         self.requires("armadillo/15.6.2", force=True)
-        self.requires("dlib/19.24.2")
         self.requires("mlpack/4.4.0")
         self.requires("ensmallen/3.11.1", override=True)
         self.requires("cereal/1.3.2")
