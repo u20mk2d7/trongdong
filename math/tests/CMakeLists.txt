@@ -1,27 +1,26 @@
-find_package(GTest REQUIRED)
-include(GoogleTest)
+find_package(GTest QUIET CONFIG)
+find_package(benchmark QUIET CONFIG)
 
-function(add_gtest_file target_name source_file)
-  add_executable(${target_name} ${source_file})
-  target_link_libraries(
-    ${target_name}
-      PRIVATE
-        GTest::gtest_main
-        ${PROJECT_NAME}_common
-        ${PROJECT_NAME}_utility
-        ${PROJECT_NAME}_exchange
-        abseil::abseil
-        absl::flags
-        absl::flags_parse
-        absl::strings
-        boost::boost
-        simdjson::simdjson
-        jemalloc::jemalloc
-        openssl::openssl
-        flatbuffers::flatbuffers
-        benchmark::benchmark_main
-  )
-  gtest_discover_tests(${target_name})
-endfunction()
+if(GTest_FOUND)
+    add_executable(antikythera_unit_tests
+        # unit/example_test.cpp
+    )
+    target_link_libraries(antikythera_unit_tests
+        PRIVATE
+            antikythera::core
+            GTest::gtest_main
+    )
+    include(GoogleTest)
+    gtest_discover_tests(antikythera_unit_tests)
+endif()
 
-add_gtest_file(example example.cpp)
+if(benchmark_FOUND)
+    add_executable(antikythera_bench
+        # bench/example_bench.cpp
+    )
+    target_link_libraries(antikythera_bench
+        PRIVATE
+            antikythera::core
+            benchmark::benchmark_main
+    )
+endif()
