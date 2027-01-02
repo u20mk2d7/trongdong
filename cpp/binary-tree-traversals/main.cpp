@@ -18,7 +18,8 @@
 // already defined. We use the Catch2 testing framework sometimes, and it is
 // like that.
 
-int main() {
+int main()
+{
   // We'll just write some inner scoping blocks to clean up the stack memory
   // after each example usage. Variables we declare on the stack within a
   // block scope will only exist until the block ends. This is similar to

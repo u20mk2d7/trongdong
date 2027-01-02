@@ -28,11 +28,14 @@ using uiuc::PNG;
  *
  * @return The grayscale image.
  */
-PNG grayscale(PNG image) {
+PNG grayscale(PNG image)
+{
   /// This function is already written for you so you can see how to
   /// interact with our PNG class.
-  for (unsigned x = 0; x < image.width(); x++) {
-    for (unsigned y = 0; y < image.height(); y++) {
+  for (unsigned x = 0; x < image.width(); x++)
+  {
+    for (unsigned y = 0; y < image.height(); y++)
+    {
       HSLAPixel &pixel = image.getPixel(x, y);
 
       // `pixel` is a reference to the memory stored inside of the PNG `image`,
@@ -65,7 +68,8 @@ PNG grayscale(PNG image) {
  *
  * @return The image with a spotlight.
  */
-PNG createSpotlight(PNG image, int centerX, int centerY) { return image; }
+PNG createSpotlight(PNG image, int centerX, int centerY)
+{ return image; }
 
 /**
  * Returns a image transformed to Illini colors.
@@ -77,7 +81,8 @@ PNG createSpotlight(PNG image, int centerX, int centerY) { return image; }
  *
  * @return The illinify'd image.
  **/
-PNG illinify(PNG image) { return image; }
+PNG illinify(PNG image)
+{ return image; }
 
 /**
  * Returns an immge that has been watermarked by another image.
@@ -91,4 +96,5 @@ PNG illinify(PNG image) { return image; }
  *
  * @return The watermarked image.
  */
-PNG watermark(PNG firstImage, PNG secondImage) { return firstImage; }
+PNG watermark(PNG firstImage, PNG secondImage)
+{ return firstImage; }

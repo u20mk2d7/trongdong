@@ -29,20 +29,25 @@
 
 // ------
 
-template <typename K, typename D> const D &AVL<K, D>::find(const K &key) {
+template <typename K, typename D>
+const D &AVL<K, D>::find(const K &key)
+{
   // Find the key in the tree starting at the head.
   // If found, we receive the tree's actual stored pointer to that node
   //   through return-by-reference.
   // If not found, then the node returned has a value of nullptr.
   TreeNode *&node = _find(key, head_);
-  if (node == nullptr) {
+  if (node == nullptr)
+  {
     throw std::runtime_error("error in find(): key not found");
   }
   // We found the node, so return the actual data there, by reference.
   return node->data;
 }
 
-template <typename K, typename D> bool AVL<K, D>::contains(const K &key) {
+template <typename K, typename D>
+bool AVL<K, D>::contains(const K &key)
+{
   // This is just like "find" but when the item is not found, we just return
   // false instead of throwing an exception. When found, return true.
 
@@ -83,7 +88,8 @@ template <typename K, typename D> bool AVL<K, D>::contains(const K &key) {
 
 template <typename K, typename D>
 typename AVL<K, D>::TreeNode *&AVL<K, D>::_find(const K &key,
-                                                TreeNode *&cur) const {
+                                                TreeNode *&cur) const
+{
   // (Please also see the implementation of _iop_of below, which discusses
   //  some more nuances about returning references to pointers.)
 
@@ -103,25 +109,20 @@ typename AVL<K, D>::TreeNode *&AVL<K, D>::_find(const K &key,
   // the language (and compiler) you're using. We can avoid those problems
   // by being sure to return references to actual pointers that are owned
   // by our tree.)
-  if (cur == nullptr) {
-    return cur;
-  }
+  if (cur == nullptr) { return cur; }
   // [Base case 2: When the key is found]
   // If we find a key that matches by value, then return the current TreeNode*
-  else if (key == cur->key) {
-    return cur;
-  }
+  else if (key == cur->key) { return cur; }
   // [When we need to search left]
   // If the key we're looking for is smaller than the current node's key,
   // then we should look to the left next.
-  else if (key < cur->key) {
-    return _find(key, cur->left);
-  }
+  else if (key < cur->key) { return _find(key, cur->left); }
   // [When we need to search right]
   // Otherwise, implicitly, the key we're looking for is larger than the
   // current node's key. (We know this because it's not equal and not less.)
   // So we should search to the right next.
-  else {
+  else
+  {
     return _find(key, cur->right);
   }
 }
@@ -131,7 +132,8 @@ typename AVL<K, D>::TreeNode *&AVL<K, D>::_find(const K &key,
  * Inserts `key` and associated `data` into the AVL tree.
  */
 template <typename K, typename D>
-void AVL<K, D>::insert(const K &key, const D &data) {
+void AVL<K, D>::insert(const K &key, const D &data)
+{
   // This function will begin a recursion process that will find the place
   // to insert the new node, insert it, and then rebalance the tree as needed
   // while returning up the recursive call stack to this point.
@@ -145,13 +147,15 @@ void AVL<K, D>::insert(const K &key, const D &data) {
 }
 
 template <typename K, typename D>
-void AVL<K, D>::_find_and_insert(const K &key, const D &data, TreeNode *&cur) {
+void AVL<K, D>::_find_and_insert(const K &key, const D &data, TreeNode *&cur)
+{
   // We let the "insert" function make the initial call to this one.
   // The basic logic here is similar to _find, but now we want to take
   // advantage of the call stack to ensure balance of everything from
   // the insertion point up to the root, after we do the insertion.
 
-  if (cur == nullptr) {
+  if (cur == nullptr)
+  {
     // In this case we've found the empty child position where we should
     // insert the item.
     cur = new TreeNode(key, data);
@@ -161,19 +165,25 @@ void AVL<K, D>::_find_and_insert(const K &key, const D &data, TreeNode *&cur) {
     // the "ensure balance" function on it. We just return up the call
     // stack now.
     return;
-  } else if (key == cur->key) {
+  }
+  else if (key == cur->key)
+  {
     // If we found a match for the key, then the key already exists,
     // so report an error. (For the sake of this example, let's disallow
     // duplicates. We could also do something nicer than this, like remove
     // the old key and then insert the new item to replace it.)
     throw std::runtime_error("error in insert(): key already exists");
-  } else if (key < cur->key) {
+  }
+  else if (key < cur->key)
+  {
     // Search left and insert
     _find_and_insert(key, data, cur->left);
     // On the way back up, ensure the balance of this node
     _ensureBalance(cur);
     return;
-  } else {
+  }
+  else
+  {
     // Search right and insert
     _find_and_insert(key, data, cur->right);
     // On the way back up, ensure the balance of this node
@@ -186,7 +196,9 @@ void AVL<K, D>::_find_and_insert(const K &key, const D &data, TreeNode *&cur) {
  * remove()
  * Removes `key` from the AVL tree. Returns the associated data.
  */
-template <typename K, typename D> const D &AVL<K, D>::remove(const K &key) {
+template <typename K, typename D>
+const D &AVL<K, D>::remove(const K &key)
+{
   // Begin the recursion process with this function that will find the
   // node to remove, remove it, and then rebalance the tree as needed
   // while it returns.
@@ -202,27 +214,35 @@ template <typename K, typename D> const D &AVL<K, D>::remove(const K &key) {
 }
 
 template <typename K, typename D>
-const D &AVL<K, D>::_find_and_remove(const K &key, TreeNode *&cur) {
+const D &AVL<K, D>::_find_and_remove(const K &key, TreeNode *&cur)
+{
   // We let the "remove" function make the initial call to this one.
   // The basic logic here is similar to _find, but now we want to take
   // advantage of the call stack to ensure balance of everything from
   // the removal point up to the root, after we do the remove.
 
-  if (cur == nullptr) {
+  if (cur == nullptr)
+  {
     // Key not found
     throw std::runtime_error("error in remove(): key not found");
-  } else if (key == cur->key) {
+  }
+  else if (key == cur->key)
+  {
     // Found the node to remove; remove it recursively and return the data.
     // (There's no need to "ensure balance" of the node being removed.)
     return _remove(cur);
-  } else if (key < cur->key) {
+  }
+  else if (key < cur->key)
+  {
     // Search left and remove
     const D &d = _find_and_remove(key, cur->left);
     // Ensure balance and update height of this ancestor
     // on the way back up the call stack:
     _ensureBalance(cur);
     return d;
-  } else {
+  }
+  else
+  {
     // Search right and remove
     const D &d = _find_and_remove(key, cur->right);
     // Ensure balance and update height of this ancestor
@@ -236,15 +256,15 @@ const D &AVL<K, D>::_find_and_remove(const K &key, TreeNode *&cur) {
 // will alter the pointer you pass in-place, so you should not reuse the
 // pointer variable after calling this function on it. You can't be sure what
 // it points to anymore after the function call.
-template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
+template <typename K, typename D>
+const D &AVL<K, D>::_remove(TreeNode *&node)
+{
   // If the node we are trying to remove is a nullptr, then it's an error,
   // as even if we'd like to "do nothing" here as a base case, we must return
   // a const reference to some data removed, and there is none. In practice
   // you would want to add more features to your class for handling these
   // situations efficiently in a way that makes sense for your users.
-  if (!node) {
-    throw std::runtime_error("error: _remove() used on nullptr");
-  }
+  if (!node) { throw std::runtime_error("error: _remove() used on nullptr"); }
 
   // When you are studying the cases below, remember: Right now, "node" is
   // the actual pointer that this node's parent holds, which points to this
@@ -252,7 +272,8 @@ template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
   // to what is below it.
 
   // Zero child remove:
-  if (node->left == nullptr && node->right == nullptr) {
+  if (node->left == nullptr && node->right == nullptr)
+  {
     // Peek at the data referred to by the node so we can return a reference
     // to the data later, after the tree node itself is already gone.
     const D &data = node->data;
@@ -267,7 +288,8 @@ template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // One-child (left) remove
-  else if (node->left != nullptr && node->right == nullptr) {
+  else if (node->left != nullptr && node->right == nullptr)
+  {
     // Similar to the previous case, except that we need to remap the "node"
     // pointer to point to the node's child, so that the parent of the node
     // being deleted will retain its connection to the rest of the tree
@@ -289,7 +311,8 @@ template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // One-child (right) remove
-  else if (node->left == nullptr && node->right != nullptr) {
+  else if (node->left == nullptr && node->right != nullptr)
+  {
     // This case is symmetric to the previous case.
     const D &data = node->data;
     TreeNode *temp = node;
@@ -300,7 +323,8 @@ template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // Two-child remove
-  else {
+  else
+  {
     // When the node being deleted has two children,
     // we have to be very careful.
 
@@ -325,7 +349,8 @@ template <typename K, typename D> const D &AVL<K, D>::_remove(TreeNode *&node) {
 // extend this to return two new references.
 template <typename K, typename D>
 typename AVL<K, D>::TreeNode *&AVL<K, D>::_swap_nodes(TreeNode *&node1,
-                                                      TreeNode *&node2) {
+                                                      TreeNode *&node2)
+{
   // More information on the problem we need to solve here:
 
   // We need to swap the logical positions of these two nodes in the tree,
@@ -356,7 +381,8 @@ typename AVL<K, D>::TreeNode *&AVL<K, D>::_swap_nodes(TreeNode *&node1,
   // The first case below has been fully commented, and the following cases
   // are similar and symmetric, so comments have been omitted there.
 
-  if (node1->left == node2) {
+  if (node1->left == node2)
+  {
     // When node1 has node2 as its left child...
 
     // The right child pointers are easy to handle.
@@ -388,25 +414,33 @@ typename AVL<K, D>::TreeNode *&AVL<K, D>::_swap_nodes(TreeNode *&node1,
     // This is the actual pointer in the tree that is now pointing to what
     // was our original node1 object, so return it by reference.
     return node1->left;
-  } else if (node1->right == node2) {
+  }
+  else if (node1->right == node2)
+  {
     std::swap(node1->left, node2->left);
     node1->right = orig_node2->right;
     orig_node2->right = node1;
     node1 = orig_node2;
     return node1->right;
-  } else if (node2->left == node1) {
+  }
+  else if (node2->left == node1)
+  {
     std::swap(node2->right, node1->right);
     node2->left = orig_node1->left;
     orig_node1->left = node2;
     node2 = orig_node1;
     return node2->left;
-  } else if (node2->right == node1) {
+  }
+  else if (node2->right == node1)
+  {
     std::swap(node2->left, node1->left);
     node2->right = orig_node1->right;
     orig_node1->right = node2;
     node2 = orig_node1;
     return node2->right;
-  } else {
+  }
+  else
+  {
     // If the two nodes aren't adjacent in the tree, it's a lot easier.
     // We can swap their child pointers and swap their main pointers,
     // and it just works. (Again, the easiest way to see this is true is
@@ -432,10 +466,10 @@ typename AVL<K, D>::TreeNode *&AVL<K, D>::_swap_nodes(TreeNode *&node1,
 }
 
 template <typename K, typename D>
-void AVL<K, D>::_updateHeight(TreeNode *&cur) {
+void AVL<K, D>::_updateHeight(TreeNode *&cur)
+{
   // If the node is nullptr, then do nothing and return.
-  if (!cur)
-    return;
+  if (!cur) return;
   // Otherwise update the height to be one more than the greater of the
   // two children's heights. The get_height function safely handles the
   // case where a child is just nullptr (no node exists), in which case
@@ -444,16 +478,17 @@ void AVL<K, D>::_updateHeight(TreeNode *&cur) {
 }
 
 template <typename K, typename D>
-void AVL<K, D>::_ensureBalance(TreeNode *&cur) {
+void AVL<K, D>::_ensureBalance(TreeNode *&cur)
+{
   // Base case for safety: do nothing if cur is nullptr.
-  if (!cur)
-    return;
+  if (!cur) return;
 
   // Calculate the balance factor for this node:
   const int initial_balance = _get_balance_factor(cur);
 
   // Error checking to make sure our implementation doesn't have a bug
-  if (initial_balance < -2 || initial_balance > 2) {
+  if (initial_balance < -2 || initial_balance > 2)
+  {
     std::string msg("ERROR: Detected invalid initial balance factor: ");
     msg += std::to_string(initial_balance);
     msg += " ; This should never happen here.";
@@ -469,26 +504,27 @@ void AVL<K, D>::_ensureBalance(TreeNode *&cur) {
   // the balance in the direction of the imbalance, and use that information
   // to choose the correct rotation to apply.
 
-  if (initial_balance == -2) {
+  if (initial_balance == -2)
+  {
     const int l_balance = _get_balance_factor(cur->left);
-    if (l_balance == -1 || l_balance == 0) {
-      _rotateRight(cur);
-    } else if (l_balance == 1) {
-      _rotateLeftRight(cur);
-    } else {
+    if (l_balance == -1 || l_balance == 0) { _rotateRight(cur); }
+    else if (l_balance == 1) { _rotateLeftRight(cur); }
+    else
+    {
       // Error checking
       std::string msg("ERROR: l_balance has unexpected value: ");
       msg += std::to_string(l_balance);
       msg += " ; This should never happen here.";
       throw std::runtime_error(msg);
     }
-  } else if (initial_balance == 2) {
+  }
+  else if (initial_balance == 2)
+  {
     const int r_balance = _get_balance_factor(cur->right);
-    if (r_balance == 1 || r_balance == 0) {
-      _rotateLeft(cur);
-    } else if (r_balance == -1) {
-      _rotateRightLeft(cur);
-    } else {
+    if (r_balance == 1 || r_balance == 0) { _rotateLeft(cur); }
+    else if (r_balance == -1) { _rotateRightLeft(cur); }
+    else
+    {
       // Error checking
       std::string msg("ERROR: r_balance has unexpected value: ");
       msg += std::to_string(r_balance);
@@ -511,7 +547,8 @@ void AVL<K, D>::_ensureBalance(TreeNode *&cur) {
   // Final error checking:
   // We expect that this should have fixed any imbalance now.
   const int final_balance = _get_balance_factor(cur);
-  if (final_balance < -1 || final_balance > 1) {
+  if (final_balance < -1 || final_balance > 1)
+  {
     std::string msg("ERROR: Invalid balance factor after _ensureBalance: ");
     msg += std::to_string(final_balance);
     msg += " ; Something went wrong.";
@@ -519,17 +556,21 @@ void AVL<K, D>::_ensureBalance(TreeNode *&cur) {
   }
 }
 
-template <typename K, typename D> void AVL<K, D>::_rotateLeft(TreeNode *&cur) {
+template <typename K, typename D>
+void AVL<K, D>::_rotateLeft(TreeNode *&cur)
+{
   // Here, cur points to the original top-most node that roots the subtree
   // where we will do the left rotation. You might also want to refer
   // to the lecture slides about "generic left rotation".
 
   // If these error conditions arise, something already went wrong before
   // this function was called.
-  if (!cur) {
+  if (!cur)
+  {
     throw std::runtime_error("ERROR: _rotateLeft called on nullptr");
   }
-  if (!cur->right) {
+  if (!cur->right)
+  {
     throw std::runtime_error("ERROR: _rotateLeft: right child is nullptr");
   }
 
@@ -561,13 +602,17 @@ template <typename K, typename D> void AVL<K, D>::_rotateLeft(TreeNode *&cur) {
   _updateHeight(y);
 }
 
-template <typename K, typename D> void AVL<K, D>::_rotateRight(TreeNode *&cur) {
+template <typename K, typename D>
+void AVL<K, D>::_rotateRight(TreeNode *&cur)
+{
   // This implementation is a mirror image of _rotateLeft.
 
-  if (!cur) {
+  if (!cur)
+  {
     throw std::runtime_error("ERROR: _rotateRight called on nullptr");
   }
-  if (!cur->left) {
+  if (!cur->left)
+  {
     throw std::runtime_error("ERROR: _rotateRight: left child is nullptr");
   }
 
@@ -584,7 +629,8 @@ template <typename K, typename D> void AVL<K, D>::_rotateRight(TreeNode *&cur) {
 }
 
 template <typename K, typename D>
-void AVL<K, D>::_rotateRightLeft(TreeNode *&cur) {
+void AVL<K, D>::_rotateRightLeft(TreeNode *&cur)
+{
   // Here, cur points to the original top-most node that roots the subtree
   // where we will do the rotation. You might also want to refer to the
   // lecture slides about "generic right-left rotation".
@@ -598,7 +644,8 @@ void AVL<K, D>::_rotateRightLeft(TreeNode *&cur) {
   // In this case, all it really means is we must call _rotateLeft directly
   // on the cur pointer that was passed by reference.
 
-  if (!cur) {
+  if (!cur)
+  {
     throw std::runtime_error("ERROR: _rotateRightLeft called on nullptr");
   }
 
@@ -610,10 +657,12 @@ void AVL<K, D>::_rotateRightLeft(TreeNode *&cur) {
 }
 
 template <typename K, typename D>
-void AVL<K, D>::_rotateLeftRight(TreeNode *&cur) {
+void AVL<K, D>::_rotateLeftRight(TreeNode *&cur)
+{
   // Similar to _rotateRightLeft
 
-  if (!cur) {
+  if (!cur)
+  {
     throw std::runtime_error("ERROR: _rotateLeftRight called on nullptr");
   }
 
@@ -623,10 +672,12 @@ void AVL<K, D>::_rotateLeftRight(TreeNode *&cur) {
 }
 
 template <typename K, typename D>
-const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode) {
+const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode)
+{
   // Here, the target node means the node we intend to remove.
 
-  if (!targetNode) {
+  if (!targetNode)
+  {
     throw std::runtime_error(
         "ERROR: _iopRemove(TreeNode*& targetNode) called on nullptr");
   }
@@ -646,9 +697,7 @@ const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode) {
   // ended up in targetNode's original upper position. The rest of the nodes
   // above this, that are on the trail up to the root, must be re-checked by
   // whichever function had called _iopRemove in the first place.
-  if (targetNode->left) {
-    _ensureBalance(targetNode->left);
-  }
+  if (targetNode->left) { _ensureBalance(targetNode->left); }
   _ensureBalance(targetNode);
 
   return d;
@@ -656,7 +705,8 @@ const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode) {
 
 template <typename K, typename D>
 const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode, TreeNode *&iopAncestor,
-                               bool isInitialCall) {
+                               bool isInitialCall)
+{
   // Here, iopAncestor is pointing to either the most recent ancestor node
   // on the path as we head down to the actual IOP, or it is the IOP itself.
   // (That is the base case that we will reach.)
@@ -664,19 +714,22 @@ const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode, TreeNode *&iopAncestor,
   // "isInitialCall" is set to true the first time we call this function on
   // the way down, and otherwise, we set it to false (when we recurse here).
 
-  if (!targetNode) {
+  if (!targetNode)
+  {
     throw std::runtime_error(
         "ERROR: _iopRemove(TreeNode*& targetNode, TreeNode*& iopAncestor): "
         "targetNode is null");
   }
 
-  if (!iopAncestor) {
+  if (!iopAncestor)
+  {
     throw std::runtime_error(
         "ERROR: _iopRemove(TreeNode*& targetNode, TreeNode*& iopAncestor): "
         "iopAncestor is null");
   }
 
-  if (iopAncestor->right != nullptr) {
+  if (iopAncestor->right != nullptr)
+  {
     // General case: IoP not found yet.
     // Keep doing deeper recursively, eventually removing the target after
     // a swap, and getting the data back. We have to pass "false" for the
@@ -705,7 +758,8 @@ const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode, TreeNode *&iopAncestor,
     // the outer _iopRemove wrapper function will do the job of ensuring the
     // balance of its left child at the end.
 
-    if (!isInitialCall) {
+    if (!isInitialCall)
+    {
       // When it's not the initial call on the path traversing right, then
       // this node's parent was not swapped, so the iopAncestor pointer is
       // still valid here. We can ensure the balance of this node now, while
@@ -720,13 +774,13 @@ const D &AVL<K, D>::_iopRemove(TreeNode *&targetNode, TreeNode *&iopAncestor,
       // slightly redundant safety check, with almost no performance cost at
       // all. We don't want to manually over-optimize this logic and possibly
       // make a mistake.
-      if (iopAncestor) {
-        _ensureBalance(iopAncestor);
-      }
+      if (iopAncestor) { _ensureBalance(iopAncestor); }
     }
 
     return d;
-  } else {
+  }
+  else
+  {
     // Base case: Here, iopAncestor points to the actual IOP.
 
     // We found the IoP. Swap the nodes by location, altering the pointers:

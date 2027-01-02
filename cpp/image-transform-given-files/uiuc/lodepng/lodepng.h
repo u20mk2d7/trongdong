@@ -90,7 +90,8 @@ lodepng_realloc in your source files with custom allocators.*/
 
 #ifdef LODEPNG_COMPILE_PNG
 /*The PNG color types (also used for raw).*/
-typedef enum LodePNGColorType {
+typedef enum LodePNGColorType
+{
   LCT_GREY = 0,       /*greyscale: 1,2,4,8,16 bit*/
   LCT_RGB = 2,        /*RGB: 8,16 bit*/
   LCT_PALETTE = 3,    /*palette: 1,2,4,8 bit*/
@@ -198,7 +199,8 @@ unsigned lodepng_encode24_file(const char *filename, const unsigned char *image,
 #endif /*LODEPNG_COMPILE_ENCODER*/
 
 #ifdef LODEPNG_COMPILE_CPP
-namespace lodepng {
+namespace lodepng
+{
 #ifdef LODEPNG_COMPILE_DECODER
 /*Same as lodepng_decode_memory, but decodes to an std::vector. The colortype
 is the format to output the pixels to. Default is RGBA 8-bit per channel.*/
@@ -254,7 +256,8 @@ const char *lodepng_error_text(unsigned code);
 #ifdef LODEPNG_COMPILE_DECODER
 /*Settings for zlib decompression*/
 typedef struct LodePNGDecompressSettings LodePNGDecompressSettings;
-struct LodePNGDecompressSettings {
+struct LodePNGDecompressSettings
+{
   /* Check LodePNGDecoderSettings for more ignorable errors */
   unsigned ignore_adler32; /*if 1, continue and don't give an error message if
                               the Adler32 checksum is corrupted*/
@@ -319,7 +322,8 @@ Color mode of an image. Contains all information required to decode the pixel
 bits to RGBA colors. This information is the same as used in the PNG file
 format, and is used both for PNG and raw image data in LodePNG.
 */
-typedef struct LodePNGColorMode {
+typedef struct LodePNGColorMode
+{
   /*header (IHDR)*/
   LodePNGColorType colortype; /*color type, see PNG standard or documentation
                                  further in this header file*/
@@ -407,7 +411,8 @@ size_t lodepng_get_raw_size(unsigned w, unsigned h,
 
 #ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS
 /*The information of a Time chunk in PNG.*/
-typedef struct LodePNGTime {
+typedef struct LodePNGTime
+{
   unsigned year;   /*2 bytes used (0-65535)*/
   unsigned month;  /*1-12*/
   unsigned day;    /*1-31*/
@@ -418,7 +423,8 @@ typedef struct LodePNGTime {
 #endif /*LODEPNG_COMPILE_ANCILLARY_CHUNKS*/
 
 /*Information about the PNG image, except pixels, width and height.*/
-typedef struct LodePNGInfo {
+typedef struct LodePNGInfo
+{
   /*header (IHDR), palette (PLTE) and transparency (tRNS) chunks*/
   unsigned
       compression_method; /*compression method of the original file. Always 0.*/
@@ -545,7 +551,8 @@ unsigned lodepng_convert(unsigned char *out, const unsigned char *in,
 Settings for the decoder. This contains settings for the PNG and the Zlib
 decoder, but not the Info settings from the Info structs.
 */
-typedef struct LodePNGDecoderSettings {
+typedef struct LodePNGDecoderSettings
+{
   LodePNGDecompressSettings
       zlibsettings; /*in here is the setting to ignore Adler32 checksums*/
 
@@ -573,7 +580,8 @@ void lodepng_decoder_settings_init(LodePNGDecoderSettings *settings);
 #ifdef LODEPNG_COMPILE_ENCODER
 /*automatically use color type with less bits per pixel if losslessly possible.
  * Default: AUTO*/
-typedef enum LodePNGFilterStrategy {
+typedef enum LodePNGFilterStrategy
+{
   /*every filter at zero*/
   LFS_ZERO,
   /*Use filter that gives minimum sum, as described in the official PNG filter
@@ -595,7 +603,8 @@ typedef enum LodePNGFilterStrategy {
 /*Gives characteristics about the colors of the image, which helps decide which
 color model to use for encoding. Used internally by default if "auto_convert" is
 enabled. Public because it's useful for custom algorithms.*/
-typedef struct LodePNGColorProfile {
+typedef struct LodePNGColorProfile
+{
   unsigned colored; /*not greyscale*/
   unsigned key; /*image is not opaque and color key is possible instead of full
                    alpha*/
@@ -626,7 +635,8 @@ unsigned lodepng_auto_choose_color(LodePNGColorMode *mode_out,
                                    unsigned h, const LodePNGColorMode *mode_in);
 
 /*Settings for the encoder.*/
-typedef struct LodePNGEncoderSettings {
+typedef struct LodePNGEncoderSettings
+{
   LodePNGCompressSettings
       zlibsettings; /*settings for the zlib encoder, such as window size, ...*/
 
@@ -666,7 +676,8 @@ void lodepng_encoder_settings_init(LodePNGEncoderSettings *settings);
 
 #if defined(LODEPNG_COMPILE_DECODER) || defined(LODEPNG_COMPILE_ENCODER)
 /*The settings, state and information for extended encoding and decoding.*/
-typedef struct LodePNGState {
+typedef struct LodePNGState
+{
 #ifdef LODEPNG_COMPILE_DECODER
   LodePNGDecoderSettings decoder; /*the decoding settings*/
 #endif                            /*LODEPNG_COMPILE_DECODER*/
@@ -873,9 +884,11 @@ unsigned lodepng_save_file(const unsigned char *buffer, size_t buffersize,
 #ifdef LODEPNG_COMPILE_CPP
 /* The LodePNG C++ wrapper uses std::vectors instead of manually allocated
  * memory buffers. */
-namespace lodepng {
+namespace lodepng
+{
 #ifdef LODEPNG_COMPILE_PNG
-class State : public LodePNGState {
+class State : public LodePNGState
+{
 public:
   State();
   State(const State &other);

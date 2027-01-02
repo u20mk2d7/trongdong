@@ -9,12 +9,13 @@
 
 #include "Shape.h"
 
-namespace uiuc {
-Cube::Cube(double width, uiuc::HSLAPixel color) : Shape(width) {
-  color_ = color;
-}
+namespace uiuc
+{
+Cube::Cube(double width, uiuc::HSLAPixel color) : Shape(width)
+{ color_ = color; }
 
-double Cube::getVolume() const {
+double Cube::getVolume() const
+{
   // Cannot access Shape::width_ due to it being `private`
   // ...instead we use the public Shape::getWidth(), a public function
 

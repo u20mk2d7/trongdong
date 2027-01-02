@@ -10,24 +10,28 @@ using std::max_element;
 using std::string;
 using std::vector;
 
-class StackWithMax {
+class StackWithMax
+{
   vector<int> stack;
 
 public:
   void Push(int value) { stack.push_back(value); }
 
-  void Pop() {
+  void Pop()
+  {
     assert(stack.size());
     stack.pop_back();
   }
 
-  int Max() const {
+  int Max() const
+  {
     assert(stack.size());
     return *max_element(stack.begin(), stack.end());
   }
 };
 
-int main() {
+int main()
+{
   int num_queries = 0;
   cin >> num_queries;
 
@@ -36,16 +40,18 @@ int main() {
 
   StackWithMax stack;
 
-  for (int i = 0; i < num_queries; ++i) {
+  for (int i = 0; i < num_queries; ++i)
+  {
     cin >> query;
-    if (query == "push") {
+    if (query == "push")
+    {
       cin >> value;
       stack.Push(std::stoi(value));
-    } else if (query == "pop") {
-      stack.Pop();
-    } else if (query == "max") {
-      cout << stack.Max() << "\n";
-    } else {
+    }
+    else if (query == "pop") { stack.Pop(); }
+    else if (query == "max") { cout << stack.Max() << "\n"; }
+    else
+    {
       assert(0);
     }
   }

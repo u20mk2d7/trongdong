@@ -8,7 +8,8 @@
 #include <iostream>
 #include <stack>
 
-int main() {
+int main()
+{
   // Create a std::stack:
   std::stack<std::string> s;
 

@@ -12,7 +12,8 @@
 
 using uiuc::Cube;
 
-int main() {
+int main()
+{
   std::vector<Cube> cubes{Cube(11), Cube(42), Cube(400)};
 
   // Examine capacity:
@@ -28,8 +29,10 @@ int main() {
 
   // Find a specific `target` cube in the array:
   Cube target = Cube(400);
-  for (unsigned i = 0; i < cubes.size(); i++) {
-    if (target == cubes[i]) {
+  for (unsigned i = 0; i < cubes.size(); i++)
+  {
+    if (target == cubes[i])
+    {
       std::cout << "Found target at [" << i << "]" << std::endl;
     }
   }

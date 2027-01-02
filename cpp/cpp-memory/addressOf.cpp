@@ -12,24 +12,26 @@
 #include <string>
 #include <string_view>
 
-struct Base {
+struct Base
+{
   virtual ~Base() = default;
   virtual double calcArea() const noexcept = 0;
 };
 
-struct Rectangle : Base {
+struct Rectangle : Base
+{
   double a_{0.0};
   double b_{0.0};
   Rectangle() : a_{0}, b_{0} {}
   Rectangle(double a, double b) : a_(a), b_(b) {}
   double calcArea() const noexcept override { return a_ * b_; }
 
-  void crashing_noexcept() noexcept {
-    throw std::runtime_error("This will crash the program!");
-  }
+  void crashing_noexcept() noexcept
+  { throw std::runtime_error("This will crash the program!"); }
 };
 
-int main() {
+int main()
+{
   int num = 7;
 
   std::cout << "Value: " << num << std::endl;

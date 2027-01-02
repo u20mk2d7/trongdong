@@ -1,5 +1,5 @@
 bazel-bin*
-bazel-blustone*
+bazel-antikythera*
 bazel-out*
 bazel-testlogs*
 MODULE.bazel.lock
@@ -20,7 +20,8 @@ CTestTestfile.cmake
 Testing/
 _deps/
 vcpkg_installed/
-
+CMakeUserPresets.json
+compile_commands.json
 # ==========================================
 # Compiled Binaries & Libraries
 # ==========================================
@@ -79,6 +80,8 @@ cmake-build-*/
 .env.*
 *.pem
 *.key
+id_rsa*
+*id_rsa
 *.log
 log/
 
@@ -99,3 +102,4 @@ Thumbs.db
 *~
 thirdparty/
 third_party/
+infer-out/

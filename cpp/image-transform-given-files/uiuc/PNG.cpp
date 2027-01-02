@@ -19,8 +19,10 @@
 #include <iostream>
 #include <string>
 
-namespace uiuc {
-void PNG::_copy(PNG const &other) {
+namespace uiuc
+{
+void PNG::_copy(PNG const &other)
+{
   // Clear self
   delete[] imageData_;
 
@@ -28,49 +30,52 @@ void PNG::_copy(PNG const &other) {
   width_ = other.width_;
   height_ = other.height_;
   imageData_ = new HSLAPixel[width_ * height_];
-  for (unsigned i = 0; i < width_ * height_; i++) {
+  for (unsigned i = 0; i < width_ * height_; i++)
+  {
     imageData_[i] = other.imageData_[i];
   }
 }
 
-PNG::PNG() {
+PNG::PNG()
+{
   width_ = 0;
   height_ = 0;
   imageData_ = NULL;
 }
 
-PNG::PNG(unsigned int width, unsigned int height) {
+PNG::PNG(unsigned int width, unsigned int height)
+{
   width_ = width;
   height_ = height;
   imageData_ = new HSLAPixel[width * height];
 }
 
-PNG::PNG(PNG const &other) {
+PNG::PNG(PNG const &other)
+{
   imageData_ = NULL;
   _copy(other);
 }
 
-PNG::~PNG() { delete[] imageData_; }
+PNG::~PNG()
+{ delete[] imageData_; }
 
-PNG const &PNG::operator=(PNG const &other) {
-  if (this != &other) {
-    _copy(other);
-  }
+PNG const &PNG::operator=(PNG const &other)
+{
+  if (this != &other) { _copy(other); }
   return *this;
 }
 
-bool PNG::operator==(PNG const &other) const {
-  if (width_ != other.width_) {
-    return false;
-  }
-  if (height_ != other.height_) {
-    return false;
-  }
+bool PNG::operator==(PNG const &other) const
+{
+  if (width_ != other.width_) { return false; }
+  if (height_ != other.height_) { return false; }
 
-  for (unsigned i = 0; i < width_ * height_; i++) {
+  for (unsigned i = 0; i < width_ * height_; i++)
+  {
     HSLAPixel &p1 = imageData_[i];
     HSLAPixel &p2 = other.imageData_[i];
-    if (p1.h != p2.h || p1.s != p2.s || p1.l != p2.l || p1.a != p2.a) {
+    if (p1.h != p2.h || p1.s != p2.s || p1.l != p2.l || p1.a != p2.a)
+    {
       return false;
     }
   }
@@ -78,10 +83,13 @@ bool PNG::operator==(PNG const &other) const {
   return true;
 }
 
-bool PNG::operator!=(PNG const &other) const { return !(*this == other); }
+bool PNG::operator!=(PNG const &other) const
+{ return !(*this == other); }
 
-HSLAPixel &PNG::getPixel(unsigned int x, unsigned int y) const {
-  if (width_ == 0 || height_ == 0) {
+HSLAPixel &PNG::getPixel(unsigned int x, unsigned int y) const
+{
+  if (width_ == 0 || height_ == 0)
+  {
     cerr << "ERROR: Call to uiuc::PNG::getPixel() made on an image with no "
             "pixels."
          << endl;
@@ -89,7 +97,8 @@ HSLAPixel &PNG::getPixel(unsigned int x, unsigned int y) const {
     assert(height_ > 0);
   }
 
-  if (x >= width_) {
+  if (x >= width_)
+  {
     cerr << "WARNING: Call to uiuc::PNG::getPixel(" << x << "," << y
          << ") tries to access x=" << x
          << ", which is outside of the image (image width: " << width_ << ")."
@@ -98,7 +107,8 @@ HSLAPixel &PNG::getPixel(unsigned int x, unsigned int y) const {
     x = width_ - 1;
   }
 
-  if (y >= height_) {
+  if (y >= height_)
+  {
     cerr << "WARNING: Call to uiuc::PNG::getPixel(" << x << "," << y
          << ") tries to access y=" << y
          << ", which is outside of the image (image height: " << height_ << ")."
@@ -111,11 +121,13 @@ HSLAPixel &PNG::getPixel(unsigned int x, unsigned int y) const {
   return imageData_[index];
 }
 
-bool PNG::readFromFile(string const &fileName) {
+bool PNG::readFromFile(string const &fileName)
+{
   vector<unsigned char> byteData;
   unsigned error = lodepng::decode(byteData, width_, height_, fileName);
 
-  if (error) {
+  if (error)
+  {
     cerr << "PNG decoder error " << error << ": " << lodepng_error_text(error)
          << endl;
     return false;
@@ -124,7 +136,8 @@ bool PNG::readFromFile(string const &fileName) {
   delete[] imageData_;
   imageData_ = new HSLAPixel[width_ * height_];
 
-  for (unsigned i = 0; i < byteData.size(); i += 4) {
+  for (unsigned i = 0; i < byteData.size(); i += 4)
+  {
     rgbaColor rgb;
     rgb.r = byteData[i];
     rgb.g = byteData[i + 1];
@@ -142,10 +155,12 @@ bool PNG::readFromFile(string const &fileName) {
   return true;
 }
 
-bool PNG::writeToFile(string const &fileName) {
+bool PNG::writeToFile(string const &fileName)
+{
   unsigned char *byteData = new unsigned char[width_ * height_ * 4];
 
-  for (unsigned i = 0; i < width_ * height_; i++) {
+  for (unsigned i = 0; i < width_ * height_; i++)
+  {
     hslaColor hsl;
     hsl.h = imageData_[i].h;
     hsl.s = imageData_[i].s;
@@ -161,7 +176,8 @@ bool PNG::writeToFile(string const &fileName) {
   }
 
   unsigned error = lodepng::encode(fileName, byteData, width_, height_);
-  if (error) {
+  if (error)
+  {
     cerr << "PNG encoding error " << error << ": " << lodepng_error_text(error)
          << endl;
   }
@@ -170,19 +186,25 @@ bool PNG::writeToFile(string const &fileName) {
   return (error == 0);
 }
 
-unsigned int PNG::width() const { return width_; }
+unsigned int PNG::width() const
+{ return width_; }
 
-unsigned int PNG::height() const { return height_; }
+unsigned int PNG::height() const
+{ return height_; }
 
-void PNG::resize(unsigned int newWidth, unsigned int newHeight) {
+void PNG::resize(unsigned int newWidth, unsigned int newHeight)
+{
   // Create a new vector to store the image data for the new (resized) image
   HSLAPixel *newImageData = new HSLAPixel[newWidth * newHeight];
 
   // Copy the current data to the new image data, using the existing pixel
   // for coordinates within the bounds of the old image size
-  for (unsigned x = 0; x < newWidth; x++) {
-    for (unsigned y = 0; y < newHeight; y++) {
-      if (x < width_ && y < height_) {
+  for (unsigned x = 0; x < newWidth; x++)
+  {
+    for (unsigned y = 0; y < newHeight; y++)
+    {
+      if (x < width_ && y < height_)
+      {
         HSLAPixel &oldPixel = this->getPixel(x, y);
         HSLAPixel &newPixel = newImageData[(x + (y * newWidth))];
         newPixel = oldPixel;
@@ -199,12 +221,15 @@ void PNG::resize(unsigned int newWidth, unsigned int newHeight) {
   imageData_ = newImageData;
 }
 
-std::size_t PNG::computeHash() const {
+std::size_t PNG::computeHash() const
+{
   std::hash<float> hashFunction;
   std::size_t hash = 0;
 
-  for (unsigned x = 0; x < this->width(); x++) {
-    for (unsigned y = 0; y < this->height(); y++) {
+  for (unsigned x = 0; x < this->width(); x++)
+  {
+    for (unsigned y = 0; y < this->height(); y++)
+    {
       HSLAPixel &pixel = this->getPixel(x, y);
       hash = (hash << 1) + hash + hashFunction(pixel.h);
       hash = (hash << 1) + hash + hashFunction(pixel.s);
@@ -216,7 +241,8 @@ std::size_t PNG::computeHash() const {
   return hash;
 }
 
-std::ostream &operator<<(std::ostream &os, PNG const &png) {
+std::ostream &operator<<(std::ostream &os, PNG const &png)
+{
   os << "PNG(w=" << png.width() << ", h=" << png.height()
      << ", hash=" << std::hex << png.computeHash() << std::dec << ")";
   return os;

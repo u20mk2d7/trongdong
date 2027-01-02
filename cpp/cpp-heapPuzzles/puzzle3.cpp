@@ -10,7 +10,8 @@
 using std::cout;
 using std::endl;
 
-int main() {
+int main()
+{
   int *p, *q;
   p = new int;
   q = p;

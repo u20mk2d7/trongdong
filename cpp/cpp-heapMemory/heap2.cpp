@@ -8,7 +8,8 @@
 #include "Cube.h"
 using uiuc::Cube;
 
-int main() {
+int main()
+{
   Cube *c1 = new Cube;
   Cube *c2 = c1;
 

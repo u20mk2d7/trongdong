@@ -8,7 +8,8 @@
 #include "../Cube.h"
 using uiuc::Cube;
 
-int main() {
+int main()
+{
   // Create a 1,000-valued cube
   Cube c(10);
 

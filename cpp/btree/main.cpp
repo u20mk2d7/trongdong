@@ -7,7 +7,8 @@
 
 #include "BTree.h"
 
-int main() {
+int main()
+{
   BTree<int> t;
   // ...
 

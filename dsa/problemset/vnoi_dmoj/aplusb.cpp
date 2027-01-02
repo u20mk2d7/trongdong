@@ -3,22 +3,24 @@
 #include <iostream>
 
 // Custom fast integer reader
-inline int readInt() {
+inline int readInt()
+{
   int x = 0;
   char c = getchar_unlocked();
   // Skip non-digits (like spaces or newlines)
-  while (c < '0' || c > '9')
-    c = getchar_unlocked();
+  while (c < '0' || c > '9') c = getchar_unlocked();
 
   // Build the number bit by bit
-  while (c >= '0' && c <= '9') {
+  while (c >= '0' && c <= '9')
+  {
     x = (x << 3) + (x << 1) + (c - '0'); // x * 10 using bitwise shifts
     c = getchar_unlocked();
   }
   return x;
 }
 
-int main() {
+int main()
+{
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(NULL);
 

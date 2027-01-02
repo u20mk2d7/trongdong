@@ -4,13 +4,18 @@
 #include <unordered_map>
 #include <vector>
 
-class TwoSum {
+class TwoSum
+{
 public:
-  std::vector<int> twoSum_ver01(std::vector<int> &nums, int target) {
+  std::vector<int> twoSum_ver01(std::vector<int> &nums, int target)
+  {
     std::vector<int> result;
-    for (int i = 0; i < nums.size(); ++i) {
-      for (int j = i + 1; j < nums.size(); ++j) {
-        if (target == (nums[i] + nums[j])) {
+    for (int i = 0; i < nums.size(); ++i)
+    {
+      for (int j = i + 1; j < nums.size(); ++j)
+      {
+        if (target == (nums[i] + nums[j]))
+        {
           result.push_back(i);
           result.push_back(j);
         }
@@ -21,15 +26,18 @@ public:
 
   // Fix one the numbers x, scan the entire array to find number y which is
   // (target - x)
-  std::vector<int> twoSum_ver02(std::vector<int> &nums, int target) {
+  std::vector<int> twoSum_ver02(std::vector<int> &nums, int target)
+  {
     std::unordered_map<int, int> seen;
 
     int complement = 0;
-    for (int i = 0; i < nums.size(); ++i) {
+    for (int i = 0; i < nums.size(); ++i)
+    {
       complement = target - nums[i];
 
       // 1. Check if the complement already exists in our map
-      if (seen.find(complement) != seen.end()) {
+      if (seen.find(complement) != seen.end())
+      {
         /* begin is first room of hallway, and end() is exit door of hallway
          * .contains() c++20 */
 

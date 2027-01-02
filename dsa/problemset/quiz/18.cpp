@@ -2,14 +2,16 @@
 
 #include <iostream>
 
-class A {
+class A
+{
 public:
   inline virtual void f() { std::operator<<(std::cout, "A"); }
 
   // inline constexpr A() noexcept = default;
 };
 
-class B : public A {
+class B : public A
+{
 private:
   inline virtual void f() { std::operator<<(std::cout, "B"); }
 
@@ -17,9 +19,11 @@ public:
   // inline constexpr B() noexcept = default;
 };
 
-void g(A &a) { a.f(); }
+void g(A &a)
+{ a.f(); }
 
-int main() {
+int main()
+{
   B b = B();
   g(static_cast<A &>(b));
   return 0;

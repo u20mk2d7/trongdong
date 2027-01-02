@@ -9,7 +9,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   List<int> list;
 
   // We'll be able to store const references to these objects in the List

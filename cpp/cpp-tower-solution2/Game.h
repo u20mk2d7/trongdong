@@ -11,7 +11,8 @@
 
 #include <vector>
 
-class Game {
+class Game
+{
 public:
   Game();
   void solve();

@@ -7,12 +7,15 @@
 
 #pragma once
 
-template <typename K> class BTree {
+template <typename K>
+class BTree
+{
 public:
   // ...
 
 private:
-  class BTreeNode {
+  class BTreeNode
+  {
   public:
     K *keys_;
     unsigned keys_ct_;

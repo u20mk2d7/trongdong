@@ -1,0 +1,1 @@
+[{"command": "clang++ -std=gnu++23 -Wall -Wextra -c main.cpp -o main.o", "directory": "~/repos/trongdong/cpp/file_io/", "file": "/Users/localhost/repos/trongdong/cpp/file_io/~/repos/trongdong/cpp/file_io/main.cpp"}]

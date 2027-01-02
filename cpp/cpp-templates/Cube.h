@@ -9,8 +9,10 @@
 
 #include <iostream>
 
-namespace uiuc {
-class Cube {
+namespace uiuc
+{
+class Cube
+{
 public:
   Cube(double length);   // One argument constructor
   Cube(const Cube &obj); // Custom copy constructor

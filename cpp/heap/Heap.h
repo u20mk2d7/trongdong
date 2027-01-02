@@ -7,7 +7,9 @@
 
 #pragma once
 
-template <typename T> class Heap {
+template <typename T>
+class Heap
+{
 public:
   Heap();
   void insert(const T key);

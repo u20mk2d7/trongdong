@@ -10,7 +10,8 @@
 using std::cout;
 using std::endl;
 
-int main() {
+int main()
+{
   int *x = new int;
   int &y = *x;
   y = 4;

@@ -4,7 +4,8 @@
 
 void stress_test(Solution solution) {}
 
-int main() {
+int main()
+{
   ;
   return 0;
 }

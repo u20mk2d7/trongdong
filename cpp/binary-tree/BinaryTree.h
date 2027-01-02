@@ -7,12 +7,15 @@
 
 #pragma once
 
-template <typename T> class BinaryTree {
+template <typename T>
+class BinaryTree
+{
 public:
   // ...
 
 private:
-  class TreeNode {
+  class TreeNode
+  {
   public:
     // *See note below about how references are being used here.
     T &data;

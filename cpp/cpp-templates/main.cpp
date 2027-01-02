@@ -15,14 +15,15 @@ using uiuc::Cube;
 
 // We'll call this my_max to avoid conflicts with the "max" in the
 // standard libraries.
-template <typename T> T my_max(T a, T b) {
-  if (a > b) {
-    return a;
-  }
+template <typename T>
+T my_max(T a, T b)
+{
+  if (a > b) { return a; }
   return b;
 }
 
-int main() {
+int main()
+{
   cout << "my_max(3, 5): " << my_max(3, 5) << endl;
   cout << "my_max('a', 'd'): " << my_max('a', 'd') << endl;
 

@@ -2,7 +2,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   std::ios::sync_with_stdio(false);
   std::cin.tie(NULL);
 
@@ -12,7 +13,6 @@ int main() {
   int A_i = 0;
   int count = 0;
   int prev = 0;
-  for (int i = 0; i < N; ++i) {
-  }
+  for (int i = 0; i < N; ++i) {}
   return 0;
 }

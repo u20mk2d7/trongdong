@@ -11,7 +11,8 @@
 
 using uiuc::Cube;
 
-int main() {
+int main()
+{
   // Create an array of 3 `Cube`s:
   Cube cubes[3] = {Cube(11), Cube(42), Cube(400)};
 

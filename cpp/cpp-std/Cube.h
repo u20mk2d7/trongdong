@@ -7,8 +7,10 @@
 
 #pragma once
 
-namespace uiuc {
-class Cube {
+namespace uiuc
+{
+class Cube
+{
 public:
   double getVolume();
   double getSurfaceArea();

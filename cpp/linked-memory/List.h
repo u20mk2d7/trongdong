@@ -14,7 +14,9 @@
 
 #pragma once
 
-template <typename T> class List {
+template <typename T>
+class List
+{
 public:
   const T &operator[](unsigned index);
   void insertAtFront(const T &data);
@@ -24,10 +26,12 @@ public:
 
   // We define a destructor to delete the memory allocated for the ListNode
   // objects when the List is destroyed.
-  ~List() {
+  ~List()
+  {
     // We'll walk through from the head.
     ListNode *thru = head_;
-    while (thru != nullptr) {
+    while (thru != nullptr)
+    {
       // Copy the address that the "thru" pointer has currently.
       ListNode *toDelete = thru;
       // Step the pointer to the "next" pointer of the current node.
@@ -44,7 +48,8 @@ public:
   }
 
 private:
-  class ListNode {
+  class ListNode
+  {
   public:
     const T &data;
     ListNode *next;

@@ -11,7 +11,8 @@
 // A class is defined with the `class` keyword, the name
 // of the class, curly braces, and a required semicolon
 // at the end:
-class Cube {
+class Cube
+{
 public: // Public members:
   double getVolume();
   double getSurfaceArea();

@@ -6,34 +6,41 @@
 #include <string_view>
 
 // C Convention
-void TakeCharStar(const char *s) {
+void TakeCharStar(const char *s)
+{
   std::cout << s; // Relies on '\0' to know where to stop!
 }
 
 // Old Standard C++ convention
-void TakeString(const std::string &s) { std::cout << s; }
+void TakeString(const std::string &s)
+{ std::cout << s; }
 
 // C++17++ string_view
 // accepts char*, std::string with zero copy
-void TakeStringView(std::string_view s) { std::cout << s; }
+void TakeStringView(std::string_view s)
+{ std::cout << s; }
 
-void AlreadyHasString_c(const std::string &s) {
+void AlreadyHasString_c(const std::string &s)
+{
   // Callers needing to convert a std::string to a const char*
   // must use the explicit c_str() function:
   TakeCharStar(s.c_str());
 }
 
-void AlreadyHasString_s(const std::string &s) {
+void AlreadyHasString_s(const std::string &s)
+{
   TakeStringView(s); // No explicit conversion; convenient!
 }
 
-void AlreadyHasCharStar(const char *s) {
+void AlreadyHasCharStar(const char *s)
+{
   TakeStringView(s); // GOOD: No copy; efficient!
   TakeString(s);     // BAD: Compiler will construct a temporary std::string
                      // (potential heap allocation)
 }
 
-int main() {
+int main()
+{
   char characters[10] = "asdf";
   char name[10] = {'J', 'o', 'h', 'n', 'y', 'D', 'e', 'p', 'p'};
   int count = 5;

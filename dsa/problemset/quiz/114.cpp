@@ -4,13 +4,15 @@
 #include <memory>
 #include <vector>
 
-class C {
+class C
+{
 public:
   void foo() { std::cout << "A"; }
   void foo() const { std::cout << "B"; }
 };
 
-struct S {
+struct S
+{
   std::vector<C> v;
   std::unique_ptr<C> u;
   C *const p;
@@ -18,7 +20,8 @@ struct S {
   S() : v(1), u(new C()), p(u.get()) {}
 };
 
-int main() {
+int main()
+{
   S s;
   const S &r = s;
 

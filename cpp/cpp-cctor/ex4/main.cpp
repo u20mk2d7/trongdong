@@ -8,7 +8,8 @@
 #include "../Cube.h"
 using uiuc::Cube;
 
-int main() {
+int main()
+{
   Cube c;
   Cube myCube;
 

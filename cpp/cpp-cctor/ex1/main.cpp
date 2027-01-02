@@ -8,11 +8,13 @@
 #include "../Cube.h"
 using uiuc::Cube;
 
-void foo(Cube cube) {
+void foo(Cube cube)
+{
   // Nothing :)
 }
 
-int main() {
+int main()
+{
   Cube c;
   foo(c);
 

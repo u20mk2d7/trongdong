@@ -4,14 +4,15 @@
 #include <random>
 #include <vector>
 
-uint64_t get_fibonacci_huge_naive(uint64_t n, uint64_t m) {
-  if (n <= 1)
-    return n;
+uint64_t get_fibonacci_huge_naive(uint64_t n, uint64_t m)
+{
+  if (n <= 1) return n;
 
   uint64_t previous = 0;
   uint64_t current = 1;
 
-  for (uint64_t i = 0; i < n - 1; ++i) {
+  for (uint64_t i = 0; i < n - 1; ++i)
+  {
     uint64_t tmp_previous = previous;
     previous = current;
     current = tmp_previous + current;
@@ -21,19 +22,21 @@ uint64_t get_fibonacci_huge_naive(uint64_t n, uint64_t m) {
 }
 
 // https://en.wikipedia.org/wiki/Pisano_period
-uint64_t pisano_period(uint64_t m) {
-  if (m <= 1)
-    return 1;
+uint64_t pisano_period(uint64_t m)
+{
+  if (m <= 1) return 1;
 
   uint64_t prev = 0;
   uint64_t curr = 1;
 
-  for (uint64_t i = 0; i < 6 * m; ++i) {
+  for (uint64_t i = 0; i < 6 * m; ++i)
+  {
     uint64_t temp = (prev + curr) % m;
     prev = curr;
     curr = temp;
 
-    if (prev == 0 && curr == 1) {
+    if (prev == 0 && curr == 1)
+    {
       return i + 1; // return period length
     }
   }
@@ -41,21 +44,21 @@ uint64_t pisano_period(uint64_t m) {
   return 0;
 }
 
-uint64_t fib_modulo_pisano_period(uint64_t n, uint64_t m) {
-  if (m == 0 || m == 1)
-    return 0;
+uint64_t fib_modulo_pisano_period(uint64_t n, uint64_t m)
+{
+  if (m == 0 || m == 1) return 0;
 
   uint64_t period = pisano_period(m);
 
   uint64_t n_prime = n % period;
 
-  if (n_prime < 2)
-    return n_prime;
+  if (n_prime < 2) return n_prime;
 
   uint64_t prev = 0;
   uint64_t curr = 1;
 
-  for (uint64_t i = 2; i <= n_prime; ++i) {
+  for (uint64_t i = 2; i <= n_prime; ++i)
+  {
     uint64_t temp = (prev + curr) % m;
     prev = curr;
     curr = temp;
@@ -64,7 +67,8 @@ uint64_t fib_modulo_pisano_period(uint64_t n, uint64_t m) {
   return curr;
 }
 
-void stress_test() {
+void stress_test()
+{
   // 1. Seed the engine with hardware entropy (std::random_device)
   std::random_device rd;
 
@@ -76,7 +80,8 @@ void stress_test() {
   // Restrict m to >= 1 to prevent division by zero
   std::uniform_int_distribution<uint64_t> distrib_m(1, 100);
 
-  for (int i = 0; i < std::pow(10, 2); ++i) {
+  for (int i = 0; i < std::pow(10, 2); ++i)
+  {
     // 4. Generate a random number
     uint64_t n = distrib_n(gen);
     uint64_t m = distrib_m(gen);
@@ -85,7 +90,8 @@ void stress_test() {
   }
 }
 
-int main() {
+int main()
+{
   // stress_test();
   uint64_t n, m;
   std::cin >> n >> m;

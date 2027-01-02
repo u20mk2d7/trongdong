@@ -10,8 +10,10 @@
 #include <iostream>
 #include <sstream>
 
-namespace uiuc {
-class HSLAPixel {
+namespace uiuc
+{
+class HSLAPixel
+{
 public:
   double h; /**< Hue of the pixel, in degrees [0, 360). */
   double s; /**< Saturation of the pixel, [0, 1]. */

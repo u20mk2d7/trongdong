@@ -10,7 +10,8 @@
 #include <iostream>
 #include <sstream>
 
-namespace uiuc {
+namespace uiuc
+{
 
 // Put your HSLAPixel class definition here.
 // (Remember to end it with a semicolon!)

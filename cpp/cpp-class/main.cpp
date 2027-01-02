@@ -10,7 +10,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   Cube c;
 
   c.setLength(3.48);

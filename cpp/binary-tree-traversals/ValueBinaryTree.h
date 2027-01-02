@@ -21,12 +21,15 @@
 // However, we will follow the outline for the traversal functions as they
 // are shown in the lecture on tree traversals.
 
-template <typename T> class ValueBinaryTree {
+template <typename T>
+class ValueBinaryTree
+{
 public:
   // We'll start with this node type declaration that's specific to this
   // variety of ValueBinaryTree<T>. It's okay for this to be public; it's just
   // a type.
-  class TreeNode {
+  class TreeNode
+  {
   public:
     // VERY IMPORTANT:
     // For simplicity, this version of the tree will store value copies
@@ -47,7 +50,9 @@ public:
     // with type "T". We only use an initialization list, so the function
     // body is written empty as "{}" to complete the definition.
     TreeNode(const T &dataArgument)
-        : data(dataArgument), left(nullptr), right(nullptr) {}
+        : data(dataArgument), left(nullptr), right(nullptr)
+    {
+    }
   };
 
   // Default constructor: We'll declare define this explicitly here.
@@ -85,19 +90,17 @@ public:
   // function directly from a constructor with an argument like this.
   // First it delegates the initial initialization of an empty tree to the
   // default constructor. Then, we call the member function.
-  ValueBinaryTree(const std::vector<T> &contents) : ValueBinaryTree() {
-    createCompleteTree(contents);
-  }
+  ValueBinaryTree(const std::vector<T> &contents) : ValueBinaryTree()
+  { createCompleteTree(contents); }
 
   // This function deletes the subtree rooted at the specified node.
   // Note that this is a recursive function.
-  void destroySubtree(TreeNode *subtreeRootPtr) {
+  void destroySubtree(TreeNode *subtreeRootPtr)
+  {
     // Base case: If the specified pointer is nullptr, then just return
     // early. (Using the "not" operator (!) on the pointer is another way
     // to check when it is null.)
-    if (!subtreeRootPtr) {
-      return;
-    }
+    if (!subtreeRootPtr) { return; }
 
     // General case:
 
@@ -122,7 +125,8 @@ public:
 
   // This is a wrapper for destroySubtree that just destroys everything
   // from the root down.
-  void destroyWholeTree() {
+  void destroyWholeTree()
+  {
     destroySubtree(root_);
     root_ = nullptr;
   }
@@ -137,12 +141,14 @@ public:
   // we store copies of in each node here, must be some type that supports
   // output with "std::cout <<" in this way through an operator overload.
   // Many basic types like int or std::string do support that.
-  void shout(TreeNode *cur) {
+  void shout(TreeNode *cur)
+  {
     // Only try to dereference the node pointer if it is not nullptr.
     // We can check that just by testing if the pointer's value is nonzero,
     // which happens if you let it be automatically converted to a Boolean
     // value in a conditional test:
-    if (cur) {
+    if (cur)
+    {
       // We'll dereference the pointer to get the data, and output that.
       std::cout << cur->data;
     }

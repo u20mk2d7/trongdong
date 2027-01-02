@@ -28,14 +28,14 @@
 // root node, 2 will be the left child of the 1, 3 will be the right child
 // of the 1, and 4 will be the left child of the 2.
 template <typename T>
-void ValueBinaryTree<T>::createCompleteTree(const std::vector<T> &contents) {
+void ValueBinaryTree<T>::createCompleteTree(const std::vector<T> &contents)
+{
   // Begin by clearing anything that we had previously put in the tree.
   destroyWholeTree();
 
   // If the input was empty for some reason, just leave the tree empty
   // and return early.
-  if (contents.empty())
-    return;
+  if (contents.empty()) return;
 
   // Otherwise there's at least one item in the contents.
   // Create the root node as a pointer to a new node address on the heap.
@@ -83,7 +83,8 @@ void ValueBinaryTree<T>::createCompleteTree(const std::vector<T> &contents) {
   // The vector's size() is 3, and the last index is size()-1, which is 2.
   // You can write "i <= contents.size()-1", but we'll just write it as
   // "i < contents.size()".
-  for (unsigned int i = 1; i < contents.size(); i++) {
+  for (unsigned int i = 1; i < contents.size(); i++)
+  {
     // Get the next child pointer pointer from the queue. We know we should
     // always have some available here. Why? Because we put in two at the
     // beginning, and now, every time we remove one, we put two more back.
@@ -133,9 +134,12 @@ void ValueBinaryTree<T>::createCompleteTree(const std::vector<T> &contents) {
 
 // Traversal functions:
 
-template <typename T> void ValueBinaryTree<T>::preOrder(TreeNode *cur) {
+template <typename T>
+void ValueBinaryTree<T>::preOrder(TreeNode *cur)
+{
   // Only do anything if the pointer is not nullptr.
-  if (cur) {
+  if (cur)
+  {
     // We'll act upon this node first, by "shouting it out" now. This is
     // our way of officially visiting this node at this time, as part of the
     // intended "pre-order" traversal.
@@ -147,9 +151,12 @@ template <typename T> void ValueBinaryTree<T>::preOrder(TreeNode *cur) {
   }
 }
 
-template <typename T> void ValueBinaryTree<T>::inOrder(TreeNode *cur) {
+template <typename T>
+void ValueBinaryTree<T>::inOrder(TreeNode *cur)
+{
   // Only do anything if the pointer is not nullptr.
-  if (cur) {
+  if (cur)
+  {
     // First, recurse on the left.
     inOrder(cur->left);
     // Now act upon this node, because we doing an "in-order" traversal.
@@ -159,9 +166,12 @@ template <typename T> void ValueBinaryTree<T>::inOrder(TreeNode *cur) {
   }
 }
 
-template <typename T> void ValueBinaryTree<T>::postOrder(TreeNode *cur) {
+template <typename T>
+void ValueBinaryTree<T>::postOrder(TreeNode *cur)
+{
   // Only do anything if the pointer is not nullptr.
-  if (cur) {
+  if (cur)
+  {
     // First, recurse on the left.
     postOrder(cur->left);
     // Next, recurse on the right.

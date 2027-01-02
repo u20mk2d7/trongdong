@@ -7,7 +7,8 @@
 
 #pragma once
 
-class Shape {
+class Shape
+{
 public:
   Shape();
   Shape(double width);

@@ -3,7 +3,8 @@
 #include <iostream>
 #include <vector>
 
-class Solution {
+class Solution
+{
 public:
   int removeDuplicates(std::vector<int> &nums) {}
 };

@@ -25,7 +25,9 @@
 // This will require std::cout from <iostream>.
 #include <iostream>
 
-template <typename K, typename D> class Dictionary {
+template <typename K, typename D>
+class Dictionary
+{
 public:
   // Let the constructor just initialize the head pointer to null.
   // We'll skip implementing other constructors for this example.
@@ -37,7 +39,8 @@ public:
   const D &remove(const K &key);
 
 private:
-  class TreeNode {
+  class TreeNode
+  {
   public:
     // *See note 1 below about how references are being used here.
     const K &key;
@@ -52,7 +55,9 @@ private:
     TreeNode *right;
     // **See note 2 below about how this initialization list is styled.
     TreeNode(const K &key, const D &data)
-        : key(key), data(data), left(nullptr), right(nullptr) {}
+        : key(key), data(data), left(nullptr), right(nullptr)
+    {
+    }
   };
 
   TreeNode *head_;
@@ -72,7 +77,8 @@ private:
 
 public:
   // empty: Tells whether the tree is empty or not.
-  bool empty() const {
+  bool empty() const
+  {
     // If the head_ pointer is null, returns true. Else, returns false.
     // (This happens implicitly because the value of head_ is cast to
     // bool and logically negated.)
@@ -83,12 +89,16 @@ private:
   // printInOrder: Print the tree contents to std::cout using an in-order
   // traversal. The "_printInOrder" version is for internal use by the
   // public wrapper function "printInOrder".
-  void _printInOrder(TreeNode *node) {
+  void _printInOrder(TreeNode *node)
+  {
     // Base case: if node is nullptr, then print a space and return.
-    if (!node) {
+    if (!node)
+    {
       std::cout << " ";
       return;
-    } else {
+    }
+    else
+    {
       // Recurse left:
       _printInOrder(node->left);
       // Print this node:
@@ -102,8 +112,10 @@ public:
   void printInOrder() { _printInOrder(head_); }
 
   // clear_tree: Remove the head item until the tree is empty.
-  void clear_tree() {
-    while (head_) {
+  void clear_tree()
+  {
+    while (head_)
+    {
       // As long as the head pointer isn't null, we can just look at
       // what the key is and call remove based on that.
       remove(head_->key);

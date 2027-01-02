@@ -9,11 +9,13 @@ using std::cout;
 using std::endl;
 
 // Game default constructor
-Game::Game() {
+Game::Game()
+{
   // The initial default game state has three stacks four cubes.
 
   // Create the three empty stacks:
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 3; i++)
+  {
     Stack stackOfCubes;
     stacks_.push_back(stackOfCubes);
   }
@@ -37,7 +39,8 @@ Game::Game() {
 }
 
 // Move a Cube from Stack `s1` to Stack `s2`:
-void Game::_moveCube(Stack &s1, Stack &s2) {
+void Game::_moveCube(Stack &s1, Stack &s2)
+{
   Cube cube = s1.removeTop();
   s2.push_back(cube);
 }
@@ -45,17 +48,21 @@ void Game::_moveCube(Stack &s1, Stack &s2) {
 // Move the cubes in the range [start...end] from `source` to `target`, using
 // spare as a spare spot:
 void Game::_move(unsigned start, unsigned end, Stack &source, Stack &target,
-                 Stack &spare, unsigned depth) {
+                 Stack &spare, unsigned depth)
+{
   cout << "Planning (depth=" << depth++ << "): Move [" << start << ".." << end
        << "] from Stack@" << &source << " -> Stack@" << &target << ", Spare@"
        << &spare << "]" << endl;
 
   // Check if we are only moving one cube:
-  if (start == end) {
+  if (start == end)
+  {
     // If so, move it directly:
     _moveCube(source, target);
     cout << *this << endl;
-  } else {
+  }
+  else
+  {
     // Otherwise, use our move strategy:
     _move(start + 1, end, source, spare, target, depth);
     _move(start, start, source, target, spare, depth);
@@ -63,7 +70,8 @@ void Game::_move(unsigned start, unsigned end, Stack &source, Stack &target,
   }
 }
 
-void Game::solve() {
+void Game::solve()
+{
   _move(0,
         stacks_[0].size() - 1, //< Move the entire set of cubes, [0 .. size-1]
         stacks_[0],            //< Source stack is [0]
@@ -73,8 +81,10 @@ void Game::solve() {
   );
 }
 
-std::ostream &operator<<(std::ostream &os, const Game &game) {
-  for (unsigned i = 0; i < game.stacks_.size(); i++) {
+std::ostream &operator<<(std::ostream &os, const Game &game)
+{
+  for (unsigned i = 0; i < game.stacks_.size(); i++)
+  {
     os << "Stack[" << i << ", " << &game.stacks_[i] << "]: " << game.stacks_[i]
        << endl;
   }

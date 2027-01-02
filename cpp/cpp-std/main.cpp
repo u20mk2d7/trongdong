@@ -9,7 +9,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   uiuc::Cube c;
   c.setLength(2.4);
   std::cout << "Volume: " << c.getVolume() << std::endl;

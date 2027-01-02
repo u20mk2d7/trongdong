@@ -9,8 +9,10 @@
 
 #include "HSLAPixel.h"
 
-namespace uiuc {
-class Cube {
+namespace uiuc
+{
+class Cube
+{
 public:
   Cube(double length, HSLAPixel color);
 

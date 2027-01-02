@@ -9,7 +9,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   Game g;
 
   std::cout << "Initial game state: " << std::endl;

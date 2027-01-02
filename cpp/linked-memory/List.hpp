@@ -10,12 +10,15 @@
 // the main.cpp file.
 #include "List.h"
 
-template <typename T> const T &List<T>::operator[](unsigned index) {
+template <typename T>
+const T &List<T>::operator[](unsigned index)
+{
   // Start a `thru` pointer to advance thru the list:
   ListNode *thru = head_;
 
   // Loop until the end of the list (or until a `nullptr`):
-  while (index > 0 && thru->next != nullptr) {
+  while (index > 0 && thru->next != nullptr)
+  {
     thru = thru->next;
     index--;
   }
@@ -24,7 +27,9 @@ template <typename T> const T &List<T>::operator[](unsigned index) {
   return thru->data;
 }
 
-template <typename T> void List<T>::insertAtFront(const T &data) {
+template <typename T>
+void List<T>::insertAtFront(const T &data)
+{
   // Create a new ListNode on the heap:
   ListNode *node = new ListNode(data);
 
@@ -41,12 +46,12 @@ template <typename T> void List<T>::insertAtFront(const T &data) {
  * List or `nullptr` if the data is not found.
  */
 template <typename T>
-typename List<T>::ListNode *List<T>::_find(const T &data) {
+typename List<T>::ListNode *List<T>::_find(const T &data)
+{
   ListNode *thru = head_;
-  while (thru != nullptr) {
-    if (thru->data == data) {
-      return thru;
-    }
+  while (thru != nullptr)
+  {
+    if (thru->data == data) { return thru; }
     thru = thru->next;
   }
 

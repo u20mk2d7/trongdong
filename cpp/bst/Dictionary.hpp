@@ -74,15 +74,14 @@
 // ------
 
 template <typename K, typename D>
-const D &Dictionary<K, D>::find(const K &key) {
+const D &Dictionary<K, D>::find(const K &key)
+{
   // Find the key in the tree starting at the head.
   // If found, we receive the tree's actual stored pointer to that node
   //   through return-by-reference.
   // If not found, then the node returned has a value of nullptr.
   TreeNode *&node = _find(key, head_);
-  if (node == nullptr) {
-    throw std::runtime_error("error: key not found");
-  }
+  if (node == nullptr) { throw std::runtime_error("error: key not found"); }
   // We found the node, so return the actual data there, by reference.
   return node->data;
 }
@@ -111,7 +110,8 @@ const D &Dictionary<K, D>::find(const K &key) {
 
 template <typename K, typename D>
 typename Dictionary<K, D>::TreeNode *&
-Dictionary<K, D>::_find(const K &key, TreeNode *&cur) const {
+Dictionary<K, D>::_find(const K &key, TreeNode *&cur) const
+{
   // (Please also see the implementation of _iop_of below, which discusses
   //  some more nuances about returning references to pointers.)
 
@@ -129,25 +129,20 @@ Dictionary<K, D>::_find(const K &key, TreeNode *&cur) const {
   // "find" operation that should report an error. We should not return a
   // reference to the "nullptr" literal, and we should avoid making
   // references to temporary constants like numerical literals in any case.
-  if (cur == nullptr) {
-    return cur;
-  }
+  if (cur == nullptr) { return cur; }
   // [Base case 2: When the key is found]
   // If we find a key that matches by value, then return the current TreeNode*
-  else if (key == cur->key) {
-    return cur;
-  }
+  else if (key == cur->key) { return cur; }
   // [When we need to search left]
   // If the key we're looking for is smaller than the current node's key,
   // then we should look to the left next.
-  else if (key < cur->key) {
-    return _find(key, cur->left);
-  }
+  else if (key < cur->key) { return _find(key, cur->left); }
   // [When we need to search right]
   // Otherwise, implicitly, the key we're looking for is larger than the
   // current node's key. (We know this because it's not equal and not less.)
   // So we should search to the right next.
-  else {
+  else
+  {
     return _find(key, cur->right);
   }
 }
@@ -157,14 +152,16 @@ Dictionary<K, D>::_find(const K &key, TreeNode *&cur) const {
  * Inserts `key` and associated `data` into the Dictionary.
  */
 template <typename K, typename D>
-void Dictionary<K, D>::insert(const K &key, const D &data) {
+void Dictionary<K, D>::insert(const K &key, const D &data)
+{
   // Find the place where the item should go.
   TreeNode *&node = _find(key, head_);
   // For the sake of this example, let's disallow duplicates. If the node
   // found isn't a nullptr, then the key already exists, so report an error.
   // (We could also do something nicer than this, like remove the old key and
   // then insert the new item to replace it.)
-  if (node) {
+  if (node)
+  {
     throw std::runtime_error("error: insert() used on an existing key");
   }
   node = new TreeNode(key, data);
@@ -175,11 +172,13 @@ void Dictionary<K, D>::insert(const K &key, const D &data) {
  * Removes `key` from the Dictionary. Returns the associated data.
  */
 template <typename K, typename D>
-const D &Dictionary<K, D>::remove(const K &key) {
+const D &Dictionary<K, D>::remove(const K &key)
+{
   // First, find the actual pointer to the node containing this key.
   // If not found, then the pointer returned will be equal to nullptr.
   TreeNode *&node = _find(key, head_);
-  if (!node) {
+  if (!node)
+  {
     throw std::runtime_error("error: remove() used on non-existent key");
   }
   return _remove(node);
@@ -190,13 +189,15 @@ const D &Dictionary<K, D>::remove(const K &key) {
 // pointer variable after calling this function on it. You can't be sure what
 // it points to anymore after the function call.
 template <typename K, typename D>
-const D &Dictionary<K, D>::_remove(TreeNode *&node) {
+const D &Dictionary<K, D>::_remove(TreeNode *&node)
+{
   // If the node we are trying to remove is a nullptr, then it's an error,
   // as even if we'd like to "do nothing" here as a base case, we must return
   // a const reference to some data removed, and there is none. In practice
   // you would want to add more features to your class for handling these
   // situations efficiently in a way that makes sense for your users.
-  if (!node) {
+  if (!node)
+  {
     throw std::runtime_error("error: _remove() used on non-existent key");
   }
 
@@ -206,7 +207,8 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
   // to what is below it.
 
   // Zero child remove:
-  if (node->left == nullptr && node->right == nullptr) {
+  if (node->left == nullptr && node->right == nullptr)
+  {
     // Peek at the data referred to by the node so we can return a reference
     // to the data later, after the tree node itself is already gone.
     const D &data = node->data;
@@ -221,7 +223,8 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // One-child (left) remove
-  else if (node->left != nullptr && node->right == nullptr) {
+  else if (node->left != nullptr && node->right == nullptr)
+  {
     // Similar to the previous case, except that we need to remap the "node"
     // pointer to point to the node's child, so that the parent of the node
     // being deleted will retain its connection to the rest of the tree
@@ -233,7 +236,8 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // One-child (right) remove
-  else if (node->left == nullptr && node->right != nullptr) {
+  else if (node->left == nullptr && node->right != nullptr)
+  {
     // This case is symmetric to the previous case.
     const D &data = node->data;
     TreeNode *temp = node;
@@ -242,7 +246,8 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
     return data;
   }
   // Two-child remove
-  else {
+  else
+  {
     // When the node being deleted has two children, we have to be very
     // careful. The lecture discusses this case in detail. (The versions
     // of the helper functions being used here are slightly different
@@ -259,7 +264,8 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
 
     // Since this is the two-child remove case, we know that some in-order
     // predecessor does exist, so the _iop_of lookup should not have failed.
-    if (!iop) {
+    if (!iop)
+    {
       throw std::runtime_error("error in two-child remove: IOP not found");
     }
 
@@ -296,18 +302,21 @@ const D &Dictionary<K, D>::_remove(TreeNode *&node) {
 // it returns a reference to a node pointer that has value nullptr.
 template <typename K, typename D>
 typename Dictionary<K, D>::TreeNode *&
-Dictionary<K, D>::_iop_of(TreeNode *&cur) const {
+Dictionary<K, D>::_iop_of(TreeNode *&cur) const
+{
   // We want to find the in-order predecessor of "cur",
   // which is the right-most child of the left subtree of cur.
 
-  if (!cur) {
+  if (!cur)
+  {
     // If cur is nullptr, this is an error case.
     // Just return cur by reference. (Since cur has the value of nullptr,
     // we can check for that result.)
     return cur;
   }
 
-  if (!(cur->left)) {
+  if (!(cur->left))
+  {
     // If cur has no left child, this is an error case.
     // Just return cur->left by reference. (Since cur->left has the value of
     // nullptr, we can check for that result.)
@@ -366,16 +375,15 @@ Dictionary<K, D>::_iop_of(TreeNode *&cur) const {
 // pointer by reference.
 template <typename K, typename D>
 typename Dictionary<K, D>::TreeNode *&
-Dictionary<K, D>::_rightmost_of(TreeNode *&cur) const {
+Dictionary<K, D>::_rightmost_of(TreeNode *&cur) const
+{
   // Base case 1: If cur is null, then just return it by reference.
   // (Since cur has the value of nullptr, we can check for that result.)
-  if (!cur)
-    return cur;
+  if (!cur) return cur;
 
   // Base case 2: So far, we know cur is not null. Now, if cur does not have
   // a right child, then cur is the rightmost, so return cur by reference.
-  if (!(cur->right))
-    return cur;
+  if (!(cur->right)) return cur;
 
   // General case: The cur pointer is not null, and it does have a right
   // child, so we should recurse to the right and return whatever we get.
@@ -393,7 +401,8 @@ Dictionary<K, D>::_rightmost_of(TreeNode *&cur) const {
 // extend this to return two new references.
 template <typename K, typename D>
 typename Dictionary<K, D>::TreeNode *&
-Dictionary<K, D>::_swap_nodes(TreeNode *&node1, TreeNode *&node2) {
+Dictionary<K, D>::_swap_nodes(TreeNode *&node1, TreeNode *&node2)
+{
   // More information on the problem we need to solve here:
 
   // We need to swap the logical positions of these two nodes in the tree,
@@ -419,7 +428,8 @@ Dictionary<K, D>::_swap_nodes(TreeNode *&node1, TreeNode *&node2) {
   // The first case below has been fully commented, and the following cases
   // are similar and symmetric, so comments have been omitted there.
 
-  if (node1->left == node2) {
+  if (node1->left == node2)
+  {
     // When node1 has node2 as its left child...
 
     // The right child pointers are easy to handle.
@@ -451,25 +461,33 @@ Dictionary<K, D>::_swap_nodes(TreeNode *&node1, TreeNode *&node2) {
     // This is the actual pointer in the tree that is now pointing to what
     // was our original node1 object, so return it by reference.
     return node1->left;
-  } else if (node1->right == node2) {
+  }
+  else if (node1->right == node2)
+  {
     std::swap(node1->left, node2->left);
     node1->right = orig_node2->right;
     orig_node2->right = node1;
     node1 = orig_node2;
     return node1->right;
-  } else if (node2->left == node1) {
+  }
+  else if (node2->left == node1)
+  {
     std::swap(node2->right, node1->right);
     node2->left = orig_node1->left;
     orig_node1->left = node2;
     node2 = orig_node1;
     return node2->left;
-  } else if (node2->right == node1) {
+  }
+  else if (node2->right == node1)
+  {
     std::swap(node2->left, node1->left);
     node2->right = orig_node1->right;
     orig_node1->right = node2;
     node2 = orig_node1;
     return node2->right;
-  } else {
+  }
+  else
+  {
     // If the two nodes aren't adjacent in the tree, it's a lot easier.
     // We can swap their child pointers and swap their main pointers,
     // and it just works. (Again, the easiest way to see this is true is

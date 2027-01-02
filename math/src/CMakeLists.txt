@@ -1,22 +1,22 @@
-add_library(antikythera_core STATIC
-    # add .cpp files here
+add_library(math_src STATIC
+	tick_math.cpp
 )
 
-target_include_directories(antikythera_core
+target_include_directories(math_src
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
 )
 
-target_link_libraries(antikythera_core
+target_link_libraries(math_src
     PUBLIC
-        antikythera_flags
+        math_flags
     PRIVATE
         simdjson::simdjson
         OpenSSL::Crypto
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND TARGET jemalloc::jemalloc)
-    target_link_libraries(antikythera_core PRIVATE jemalloc::jemalloc)
+    target_link_libraries(math_src PRIVATE jemalloc::jemalloc)
 endif()
 
-add_library(antikythera::core ALIAS antikythera_core)
+add_library(math::src ALIAS math_src)

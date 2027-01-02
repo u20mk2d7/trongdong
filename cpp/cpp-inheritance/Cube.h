@@ -10,8 +10,10 @@
 #include "HSLAPixel.h"
 #include "Shape.h"
 
-namespace uiuc {
-class Cube : public Shape {
+namespace uiuc
+{
+class Cube : public Shape
+{
 public:
   Cube(double width, uiuc::HSLAPixel color);
   double getVolume() const;

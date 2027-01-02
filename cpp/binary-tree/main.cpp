@@ -9,7 +9,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   std::cout << std::endl
             << "Instantiating an object... (no output expected)" << std::endl;
   BinaryTree<int> t;

@@ -6,12 +6,14 @@ using std::cout;
 using std::max;
 using std::vector;
 
-int compute_min_refills(int dist, int tank, vector<int> &stops) {
+int compute_min_refills(int dist, int tank, vector<int> &stops)
+{
   // write your code here
   return -1;
 }
 
-int main() {
+int main()
+{
   int d = 0;
   cin >> d;
   int m = 0;
@@ -20,8 +22,7 @@ int main() {
   cin >> n;
 
   vector<int> stops(n);
-  for (size_t i = 0; i < n; ++i)
-    cin >> stops.at(i);
+  for (size_t i = 0; i < n; ++i) cin >> stops.at(i);
 
   cout << compute_min_refills(d, m, stops) << "\n";
 

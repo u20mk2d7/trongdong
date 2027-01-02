@@ -13,28 +13,29 @@
 
 // Please see the introductory notes in AVL.h before you study this file.
 
-int main() {
+int main()
+{
   // We'll allocate this many items contiguously in memory externally to the
   // AVL tree, which the tree will be able to reference in its nodes.
   // We require at least 100 here to run the basic examples shown, and at
   // least 1000 to run the extended unit tests for debugging.
   const int V_SIZE = 1000;
 
-  if (V_SIZE < 100) {
+  if (V_SIZE < 100)
+  {
     throw std::runtime_error("Please set V_SIZE to at least 100");
   }
 
   // Initialize a vector V_SIZE elements long, filled with 0 values
   std::vector<int> int_storage(V_SIZE, 0);
   // Reassign each item to hold a value matching its index
-  for (int i = 0; i < V_SIZE; i++) {
-    int_storage[i] = i;
-  }
+  for (int i = 0; i < V_SIZE; i++) { int_storage[i] = i; }
 
   // Create some strings. We'll just make a string version
   // of every integer value that we preallocated.
   std::vector<std::string> string_storage(V_SIZE);
-  for (int i = 0; i < V_SIZE; i++) {
+  for (int i = 0; i < V_SIZE; i++)
+  {
     // This will associate key i with string "i".
     // For example, key 7 will have the data "7".
     // We have to use std::to_string to convert the ints to strings.
@@ -57,7 +58,8 @@ int main() {
     const bool empty_at_beginning = t.empty();
     std::cout << "AVL tree empty at the beginning? " << empty_at_beginning
               << std::endl;
-    if (!empty_at_beginning) {
+    if (!empty_at_beginning)
+    {
       throw std::runtime_error(
           "Error: empty() should have been true at the beginning");
     }
@@ -88,7 +90,8 @@ int main() {
     const bool empty_after_insertions = t.empty();
     std::cout << "AVL tree empty after insertions? " << empty_after_insertions
               << std::endl;
-    if (empty_after_insertions) {
+    if (empty_after_insertions)
+    {
       throw std::runtime_error(
           "Error: empty() should have been false after insertions");
     }
@@ -118,31 +121,38 @@ int main() {
     // handling using the "try...catch" syntax. (If we didn't use this to
     // catch the exception, then the program would just crash to the terminal
     // and display the exception error message there.)
-    try {
+    try
+    {
       std::cout << std::endl;
       std::cout << "Attempting to find a non-existent item, 51: " << std::endl;
       std::cout << "t.find(51): " << t.find(51);
       std::cout << std::endl;
-    } catch (const std::runtime_error &e) {
+    }
+    catch (const std::runtime_error &e)
+    {
       std::cout << "(OK) Caught example exception with the following message:"
                 << std::endl
                 << "\"" << e.what() << "\"" << std::endl;
     }
 
     // Another example
-    try {
+    try
+    {
       std::cout << std::endl;
       std::cout << "Attempting to remove a non-existent item, 99: "
                 << std::endl;
       std::cout << "t.remove(99): " << t.remove(99);
       std::cout << std::endl;
-    } catch (const std::runtime_error &e) {
+    }
+    catch (const std::runtime_error &e)
+    {
       std::cout << "(OK) Caught example exception with the following message:"
                 << std::endl
                 << "\"" << e.what() << "\"" << std::endl;
     }
 
-    if (V_SIZE >= 1000) {
+    if (V_SIZE >= 1000)
+    {
       // --- Begin extended tests ---
 
       std::cout << "\n --- Beginning extended tests ---\n"
@@ -153,57 +163,52 @@ int main() {
       t.clear_tree();
 
       // Insert a lot of items to test the tree.
-      for (int i = 10; i <= 900; i++) {
+      for (int i = 10; i <= 900; i++)
+      {
         t.insert(int_storage[i], string_storage[i]);
       }
       std::cout << "\nInsert test OK\n";
 
       // Remove a lot of items to test the tree.
-      for (int i = 10; i <= 900; i += 7) {
-        t.remove(i);
-      }
-      for (int i = 900; i >= 10; i -= 3) {
+      for (int i = 10; i <= 900; i += 7) { t.remove(i); }
+      for (int i = 900; i >= 10; i -= 3)
+      {
         // The "contains" check helps avoid throwing an exception when
         // items are not found.
-        if (t.contains(i)) {
-          t.remove(i);
-        }
+        if (t.contains(i)) { t.remove(i); }
       }
       std::cout << "\nRemove test OK\n";
 
       // Insert items again and remove some again
-      for (int i = 10; i <= 899; i += 2) {
+      for (int i = 10; i <= 899; i += 2)
+      {
         // Only insert items that aren't already there.
         // Let's try to mix up the order of the insertions here
         // a little bit by inserting two adjacent numbers in order
         // and then inserting something towards the other end of the
         // number range.
-        if (!t.contains(i)) {
-          t.insert(int_storage[i], string_storage[i]);
-        }
-        if (!t.contains(i + 1)) {
+        if (!t.contains(i)) { t.insert(int_storage[i], string_storage[i]); }
+        if (!t.contains(i + 1))
+        {
           t.insert(int_storage[i + 1], string_storage[i + 1]);
         }
         // "j" will be an index towards the other side of the number range
         int j = 900 - i + 10;
-        if (!t.contains(j)) {
-          t.insert(int_storage[j], string_storage[j]);
-        }
+        if (!t.contains(j)) { t.insert(int_storage[j], string_storage[j]); }
       }
-      for (int i = 10; i <= 900; i += 7) {
-        if (t.contains(i)) {
-          t.remove(i);
-        }
+      for (int i = 10; i <= 900; i += 7)
+      {
+        if (t.contains(i)) { t.remove(i); }
         // "j" will be an index towards the other side of the number range
         int j = 900 - i + 10;
-        if (t.contains(j)) {
-          t.remove(j);
-        }
+        if (t.contains(j)) { t.remove(j); }
       }
       std::cout << "\n --- End of extended tests ---" << std::endl;
 
       // --- End of extended tests ---
-    } else {
+    }
+    else
+    {
       std::cout << "\n(V_SIZE is set too small. skipping extended unit tests.)"
                 << std::endl;
     }

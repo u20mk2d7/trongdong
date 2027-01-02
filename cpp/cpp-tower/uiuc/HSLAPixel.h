@@ -10,8 +10,10 @@
 #include <iostream>
 #include <sstream>
 
-namespace uiuc {
-class HSLAPixel {
+namespace uiuc
+{
+class HSLAPixel
+{
 public:
   // static uiuc::HSLAPixel ILLINI_ORANGE;
   // static uiuc::HSLAPixel ILLINI_BLUE;

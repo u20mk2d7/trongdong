@@ -1,11 +1,14 @@
 #include "Shape.h"
 
-Shape::Shape() : Shape(1) {
+Shape::Shape() : Shape(1)
+{
   // Nothing.
 }
 
-Shape::Shape(double width) : width_(width) {
+Shape::Shape(double width) : width_(width)
+{
   // Nothing.
 }
 
-double Shape::getWidth() const { return width_; }
+double Shape::getWidth() const
+{ return width_; }

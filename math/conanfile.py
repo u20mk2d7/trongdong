@@ -2,8 +2,8 @@ from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMakeDeps, cmake_layout
 
 
-class antikythera(ConanFile):
-    name = "antikythera"
+class math(ConanFile):
+    name = "math"
     version = "1.0.0"
     settings = "os", "compiler", "build_type", "arch"
     description = "https://u20mk2d7.github.io/"
@@ -41,7 +41,7 @@ class antikythera(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
-        tc.variables["ANTIKYTHERA_WITH_POSTGRES"] = self.options.with_postgres
-        tc.variables["ANTIKYTHERA_WITH_PROFILING"] = self.options.with_profiling
+        tc.variables["math_WITH_POSTGRES"] = self.options.with_postgres
+        tc.variables["math_WITH_PROFILING"] = self.options.with_profiling
         tc.generate()
         CMakeDeps(self).generate()

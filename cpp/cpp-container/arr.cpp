@@ -2,7 +2,8 @@
 #include <iostream>
 #include <vector>
 
-int main() {
+int main()
+{
   std::vector<int> v{3, -4, 2, -8, 15, 267};
   auto print = [](const int &n) { std::cout << n << ' '; };
 

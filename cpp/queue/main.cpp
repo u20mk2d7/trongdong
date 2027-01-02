@@ -8,7 +8,8 @@
 #include <iostream>
 #include <queue>
 
-int main() {
+int main()
+{
   // Create a std::queue:
   std::queue<std::string> q;
 

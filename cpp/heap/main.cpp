@@ -9,7 +9,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   Heap<int> heap;
 
   std::cout << " === 10 calls to heap.insert() === " << std::endl;

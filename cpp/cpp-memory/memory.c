@@ -1,9 +1,11 @@
 #include <malloc.h>
 #include <stdio.h>
 
-void usingMalloc() {
+void usingMalloc()
+{
   int *p = (int *)malloc(sizeof(int));
-  if (p == NULL) {
+  if (p == NULL)
+  {
     puts("failed to allocate memory");
     return;
   }
@@ -17,4 +19,5 @@ void usingMalloc() {
   free(p);
 }
 
-int main() { usingMalloc(); }
+int main()
+{ usingMalloc(); }

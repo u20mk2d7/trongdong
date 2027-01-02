@@ -12,7 +12,8 @@
 #include <vector>
 using uiuc::Cube;
 
-class Stack {
+class Stack
+{
 public:
   void push_back(const Cube &cube);
   Cube removeTop();

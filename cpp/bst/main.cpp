@@ -11,7 +11,8 @@
 #include <string>
 #include <vector>
 
-int main() {
+int main()
+{
   // First, we'll fill a vector with some values matching each index, which
   // will be the actual external memory that our tree refers to with the
   // references in each tree node.
@@ -46,9 +47,7 @@ int main() {
   const int V_SIZE = 100;
   std::vector<int> v(V_SIZE, 0);
   // Reassign each item to hold a value matching its index
-  for (int i = 0; i < V_SIZE; i++) {
-    v[i] = i;
-  }
+  for (int i = 0; i < V_SIZE; i++) { v[i] = i; }
 
   // We'll also create some persistent std::string data items that our tree
   // will be able to store references to safely.
@@ -130,20 +129,26 @@ int main() {
     // handling using the "try...catch" syntax. (If we didn't use this to
     // catch the exception, then the program would just crash to the terminal
     // and display the exception error message there.)
-    try {
+    try
+    {
       std::cout << "Attempting to find a non-existent item, 51: " << std::endl;
       std::cout << "t.find(51): " << t.find(51) << std::endl;
-    } catch (const std::runtime_error &e) {
+    }
+    catch (const std::runtime_error &e)
+    {
       std::cout << "\nCaught exception with error message: " << e.what()
                 << std::endl;
     }
 
     // Another example
-    try {
+    try
+    {
       std::cout << "Attempting to remove a non-existent item, 99: "
                 << std::endl;
       std::cout << "t.remove(99): " << t.remove(99) << std::endl;
-    } catch (const std::runtime_error &e) {
+    }
+    catch (const std::runtime_error &e)
+    {
       std::cout << "\nCaught exception with error message: " << e.what()
                 << std::endl;
     }

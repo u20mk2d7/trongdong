@@ -3,7 +3,8 @@
 #include <iostream>
 #include <string>
 
-class Solution {
+class Solution
+{
 public:
   int strStr_ver01(std::string haystack, std::string needle);
 
@@ -11,13 +12,13 @@ public:
   int strStr_ver02(std::string haystack, std::string needle);
 };
 
-int Solution::strStr_ver01(std::string haystack, std::string needle) {
-  return haystack.find(needle);
-}
+int Solution::strStr_ver01(std::string haystack, std::string needle)
+{ return haystack.find(needle); }
 
 int Solution::strStr_ver02(std::string haystack, std::string needle) {}
 
-int main() {
+int main()
+{
   Solution solution;
   std::string haystack =
       "We think in generalities, but we live in details."; // (quoting Alfred

@@ -8,12 +8,14 @@
 #include "../Cube.h"
 using uiuc::Cube;
 
-Cube foo() {
+Cube foo()
+{
   Cube c;
   return c;
 }
 
-int main() {
+int main()
+{
   Cube c2 = foo();
   return 0;
 }

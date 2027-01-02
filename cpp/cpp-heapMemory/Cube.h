@@ -8,8 +8,10 @@
 // All header (.h) files start with "#pragma once":
 #pragma once
 
-namespace uiuc {
-class Cube {
+namespace uiuc
+{
+class Cube
+{
 public: // Public members:
   /**
    * Returns the volume of the cube.

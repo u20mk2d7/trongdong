@@ -85,7 +85,9 @@
 // We include <algorithm> for std::max
 #include <algorithm>
 
-template <typename K, typename D> class AVL {
+template <typename K, typename D>
+class AVL
+{
 public:
   // Let the constructor just initialize the head pointer to null.
   // We'll skip implementing other constructors for this example.
@@ -103,7 +105,8 @@ public:
   bool contains(const K &key);
 
 private:
-  class TreeNode {
+  class TreeNode
+  {
   public:
     // *See note 1 at the bottom of this file for discussion about how
     // references are being used here.
@@ -121,7 +124,9 @@ private:
     // **See note 2 at the bottom of this file for discussion about how
     // this initialization list is styled.
     TreeNode(const K &key, const D &data)
-        : key(key), data(data), left(nullptr), right(nullptr), height(0) {}
+        : key(key), data(data), left(nullptr), right(nullptr), height(0)
+    {
+    }
   };
 
   TreeNode *head_;
@@ -210,11 +215,15 @@ private:
   // (This function was just shown as "height(...)" in some of the lecture
   //  videos. It's been renamed here to clarify that it's different from
   //  the node's height member variable.)
-  int _get_height(TreeNode *&node) const {
-    if (!node) {
+  int _get_height(TreeNode *&node) const
+  {
+    if (!node)
+    {
       // A non-existent node has a height of 1
       return -1;
-    } else {
+    }
+    else
+    {
       // We assume that an existing node already has an updated height
       return node->height;
     }
@@ -222,11 +231,15 @@ private:
 
   // _get_balance_factor: A helper function for safely calculating the balance
   // factor of the node that is passed as the argument.
-  int _get_balance_factor(TreeNode *&node) const {
-    if (!node) {
+  int _get_balance_factor(TreeNode *&node) const
+  {
+    if (!node)
+    {
       // A non-existent node has a balance factor of 0
       return 0;
-    } else {
+    }
+    else
+    {
       // Calculate the balance factor safely and return it.
       return _get_height(node->right) - _get_height(node->left);
     }
@@ -234,7 +247,8 @@ private:
 
 public:
   // empty: Tells whether the tree is empty or not.
-  bool empty() const {
+  bool empty() const
+  {
     // If the head_ pointer is null, returns true. Else, returns false.
     // (This happens implicitly because the value of head_ is cast to
     // bool and logically negated.)
@@ -242,8 +256,10 @@ public:
   }
 
   // clear_tree: Remove the head item until the tree is empty.
-  void clear_tree() {
-    while (head_) {
+  void clear_tree()
+  {
+    while (head_)
+    {
       // As long as the head pointer isn't null, we can just look at
       // what the key is and call remove based on that.
       remove(head_->key);

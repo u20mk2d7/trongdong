@@ -14,8 +14,10 @@
 
 using namespace std;
 
-namespace uiuc {
-class PNG {
+namespace uiuc
+{
+class PNG
+{
 public:
   /**
    * Creates an empty PNG image.

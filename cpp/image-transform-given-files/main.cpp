@@ -9,7 +9,8 @@
 #include "ImageTransform.h"
 #include "uiuc/PNG.h"
 
-int main() {
+int main()
+{
   uiuc::PNG png, png2, result;
 
   png.readFromFile("alma.png");
